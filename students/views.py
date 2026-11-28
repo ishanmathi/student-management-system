@@ -7,6 +7,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 
 
+
 from django.contrib import messages
 
 @login_required(login_url='login')
@@ -118,6 +119,7 @@ def search_student(request):
     }
 
     return render(request, 'student_list.html', context)
+@login_required(login_url='login')
 def dashboard(request):
 
     total_students = Student.objects.count()
