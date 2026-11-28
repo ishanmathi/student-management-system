@@ -90,7 +90,9 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 
 # MySQL Database
-DATABASE_URL = os.environ.get('postgresql://student_user:PhlwniFEDNCghoiiidEJmHpCJZidb0dU@dpg-dc5876ou01pc73fq18i0-a/student_management_nuot')
+# Database Configuration
+DATABASE_URL = os.environ.get('DATABASE_URL')
+print("DATABASE_URL configured:", bool(DATABASE_URL))
 
 if DATABASE_URL:
     DATABASES = {
@@ -110,7 +112,6 @@ else:
             'PORT': os.environ.get('DB_PORT'),
         }
     }
-
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
