@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #4b55d9;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            flex: 1;
+            min-width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .card h3 {
+            color: #555;
+        }
+
+        .card h1 {
+            color: #4b55d9;
+            font-size: 35px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #4b55d9;
+            color: white;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #4b55d9;
+            color: white;
+            padding: 12px 18px;
+            margin-top: 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Student Management Dashboard</h1>
+    <p>Welcome to your Student Management System</p>
+</div>
+
+<div class="container">
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <h1>{{ total_students }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Departments</h3>
+            <h1>{{ department_stats|length }}</h1>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>Department Statistics</h2>
+
+        <table>
+            <tr>
+                <th>Department</th>
+                <th>Number of Students</th>
+            </tr>
+
+            {% for dept in department_stats %}
+            <tr>
+                <td>{{ dept.department }}</td>
+                <td>{{ dept.total }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No department data available.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Recent Student Registrations</h2>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+            </tr>
+
+            {% for student in recent_students %}
+            <tr>
+                <td>{{ student.student_name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.department }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No students registered yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <a href="{% url 'student_list' %}" class="btn">
+        View All Students
+    </a>
+
+    <a href="{% url 'register_student' %}" class="btn">
+        Add New Student
+    </a>
+
+</div>
+
+</body>
+</html>
