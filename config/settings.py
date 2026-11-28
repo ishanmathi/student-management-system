@@ -93,7 +93,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database Configuration
 DATABASE_URL = os.environ.get('DATABASE_URL')
 print("DATABASE_URL configured:", bool(DATABASE_URL))
-print("DATABASE ENGINE:", DATABASES['default']['ENGINE'])
+
 
 if DATABASE_URL:
     DATABASES = {
