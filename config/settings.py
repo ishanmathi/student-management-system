@@ -21,7 +21,7 @@ load_dotenv(BASE_DIR / '.env')
 
 
 # Security settings
-SECRET_KEY = os.environ.get('5j_%00^rp+!#c_z1=-hi6n*lh5wl&y_x@enicjapu&w)zp-2&v')
+SECRET_KEY = os.environ.get('SECRET_KEY')
 DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
@@ -90,7 +90,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 
 # MySQL Database
-DATABASE_URL = os.environ.get('DATABASE_URL')
+DATABASE_URL = os.environ.get('postgresql://student_user:PhlwniFEDNCghoiiidEJmHpCJZidb0dU@dpg-dc5876ou01pc73fq18i0-a/student_management_nuot')
 
 if DATABASE_URL:
     DATABASES = {
