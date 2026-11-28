@@ -24,7 +24,13 @@ load_dotenv(BASE_DIR / '.env')
 SECRET_KEY = os.environ.get('5j_%00^rp+!#c_z1=-hi6n*lh5wl&y_x@enicjapu&w)zp-2&v')
 DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+
 CSRF_TRUSTED_ORIGINS = []
+
+if os.environ.get('RENDER_EXTERNAL_HOSTNAME'):
+    CSRF_TRUSTED_ORIGINS.append(
+        'https://' + os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+    )
 
 if os.environ.get('RENDER_EXTERNAL_HOSTNAME'):
     ALLOWED_HOSTS.append(os.environ.get('RENDER_EXTERNAL_HOSTNAME'))
