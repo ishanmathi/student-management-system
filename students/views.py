@@ -5,7 +5,8 @@ from .models import Student
 from django.db.models import Count
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
-
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import login
 
 
 from django.contrib import messages
@@ -168,3 +169,17 @@ def user_logout(request):
         return redirect('login')
 
     return redirect('student_list')
+def register_user(request):
+
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('dashboard')
+
+    else:
+        form = UserCreationForm()
+
+    return render(request, 'register_user.html', {'form': form})
